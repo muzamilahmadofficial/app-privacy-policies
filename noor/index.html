@@ -32,25 +32,31 @@ footer{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid #e4e7eb;color:#
 <li><strong>No Account or Login:</strong> Noor requires no registration, account, or sign-in.</li>
 <li><strong>No Ads or Tracking:</strong> Noor contains zero advertisements and uses no third-party analytics, user tracking, or behavioral profiling SDKs.</li>
 <li><strong>On-Device Storage:</strong> Quran text, translations, Hadiths, Duas, bookmarks, and app preferences are stored locally on your device.</li>
-<li><strong>No Data Selling:</strong> We do not collect, sell, rent, or store your personal data on developer servers.</li>
+<li><strong>No Data Selling:</strong> We do not operate a user-data server or sell or rent your personal data. Optional online functions send limited information directly to third-party services as described below.</li>
 </ul>
 
 <h2>2. Permissions and How They Are Used</h2>
 <ul>
-<li><strong>Optional Location (<code>ACCESS_COARSE_LOCATION</code>):</strong> Used strictly on-device in the foreground to calculate local Prayer Times and Qibla direction when you choose GPS detection. Manual city selection is always available, and your location is never sent to developer servers or sold.</li>
-<li><strong>Optional Network (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Used strictly for user-initiated Quran audio recitation streaming and downloads from <code>cdn.islamic.network</code>, as well as optional prayer timetable checks. Core Quran reading, Hadiths, Duas, Tasbeeh, and Qibla compass features work offline.</li>
+<li><strong>Optional Location (<code>ACCESS_COARSE_LOCATION</code>):</strong> When you choose GPS detection and grant permission, approximate location is used to calculate Prayer Times and Qibla direction on your device. You can instead choose a city manually. Location or city information is sent to third-party services only when you choose the relevant optional online lookup, as described below.</li>
+<li><strong>Optional Network (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Used for optional Quran audio streaming and downloads, online prayer timetable checks and online location or city lookups. Online prayer verification, reverse geocoding and worldwide city search are off by default, including for upgrades from the previous default-enabled prayer verification setting. Each requires your affirmative opt-in. Core Quran reading, Hadiths, Duas, Tasbeeh, local prayer calculations and Qibla work offline.</li>
 <li><strong>Notifications &amp; Foreground Service (<code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>VIBRATE</code>):</strong> Used solely to deliver local prayer time reminders, support background Quran audio playback with media controls, provide optional haptic feedback, and reschedule your local prayer reminders automatically after a device reboot or timezone change.</li>
-<li><strong>On-Device Text-to-Speech (<code>TTS_SERVICE</code>):</strong> Used locally on your device for optional calm voice prayer time announcements.</li>
+<li><strong>On-Device Text-to-Speech (<code>TTS_SERVICE</code>):</strong> Used for optional spoken prayer reminders through the Android text-to-speech service. The installed speech engine is managed by your device and may have its own settings and privacy policy.</li>
 </ul>
 
-<h2>3. Third-Party Audio Delivery</h2>
-<p>When you choose to stream or download Quran audio recitations, your device connects directly over HTTPS to <code>cdn.islamic.network</code> to retrieve the requested audio files. As with any standard internet request, that server receives your device's IP address to deliver the audio.</p>
+<h2>3. Optional Third-Party Network Services</h2>
+<ul>
+<li><strong>Online prayer timetables (Aladhan):</strong> If you enable online prayer-time verification, your device sends approximate coordinates, calculation method, Asr school, high-latitude adjustment and timezone to the Aladhan API over HTTPS to retrieve prayer schedules. You can turn online verification off in Settings and continue using local calculations.</li>
+<li><strong>Location and city lookup:</strong> If you choose an online location lookup, Android's Geocoder service may receive approximate GPS coordinates to identify a city; if unavailable, the app may send coordinates to <code>nominatim.openstreetmap.org</code> over HTTPS. If you enable worldwide city search, the typed city query is sent over HTTPS to <code>geocoding-api.open-meteo.com</code>. No account identifier is sent. You can use GPS offline only, search the built-in city list without network access, and revoke either consent in Settings.</li>
+<li><strong>Quran audio delivery:</strong>
+When you choose to stream or download Quran audio recitations, your device connects directly over HTTPS to <code>cdn.islamic.network</code> to retrieve the selected audio files.</li>
+</ul>
+<p>These services receive network request information, including your IP address, to respond. They are separate providers and may apply their own retention and privacy policies. Noor does not control their processing or guarantee their deletion of request logs. Online prayer and location lookups can be avoided or disabled without losing core offline features. Audio streaming and downloads are optional. If you tap an external link such as the developer’s LinkedIn profile, your selected browser or app opens the destination; those services have their own privacy policies.</p>
 
 <h2>4. Data Retention and Deletion</h2>
-<p>We do not maintain user databases or retain personal data on developer servers. Local app preferences, bookmarks, and downloaded audio remain on your device until you clear app data in Android Settings or uninstall Noor.</p>
+<p>We do not maintain user databases or retain personal data on developer servers. Local app preferences, bookmarks, reading history, prayer settings and downloaded audio remain on your device until you delete them, clear app data in Android Settings or uninstall Noor. Android system backup may include eligible preferences and app data when device backup is enabled; downloaded audio is excluded from Noor’s Android backup and device-transfer rules. Device backup settings and previously backed-up data are managed through Android.</p>
 
 <h2>5. Children's Privacy</h2>
-<p>Noor does not knowingly collect personal information from anyone, including children under 13.</p>
+<p>Noor is intended for users age 13 and older. It does not require an account, and optional online requests are described above. If you have a question about a child's use of Noor, contact the developer.</p>
 
 <h2>6. Changes to This Policy</h2>
 <p>We may update this Privacy Policy from time to time. The latest version will always appear on this page with the updated effective date.</p>
@@ -65,3 +71,4 @@ Website: <a href="https://www.linkedin.com/in/muzamilahmadofficial/" rel="noopen
 </main>
 </body>
 </html>
+
